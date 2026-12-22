@@ -1,0 +1,880 @@
+<title>The one who stayed</title>
+<meta name="claude:search" content="A cinematic animation made to be screen-recorded and posted. A short thank-you letter types itself in a dark vertical frame under an almost empty night sky. Then whole words like thank you, stayed and always fly in row by row from both edges, a shooting star crosses, the sky fills with twinkling stars, and the words settle into a heart that beats while a light sweeps across it. Put a name after the # in the link to personalise it. Also known as kinetic typography or a word-cloud heart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one 9:16 frame built for screen recording. Scene 1 a short letter types fast under a nearly empty sky. Scene 2 words fly in row by row while the sky fills with stars. Scene 3 the heart beats and the end lines arrive. Single dark look on purpose, like a film. */
+:root {
+  color-scheme: dark;
+  --night: #070A18;
+  --sky: #0D1330;
+  --haze-a: rgba(60, 80, 170, 0.20);
+  --haze-b: rgba(100, 60, 150, 0.15);
+  --chrome: #12162A;
+  --chrome-line: #232844;
+  --pill: #1D2240;
+  --dot-a: #C9666F;
+  --dot-b: #C9A468;
+  --dot-c: #6FAF7E;
+  --paper: #EDE6EF;
+  --dim: #8D8198;
+  --rose: #F2708E;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.stage {
+  position: relative;
+  width: min(100%, calc(100dvh * 0.5625));
+  aspect-ratio: 9 / 16;
+  max-height: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--night);
+}
+.bg { position: absolute; inset: 0; pointer-events: none; }
+.bg.sky { background: linear-gradient(180deg, var(--night) 0%, var(--sky) 100%); }
+.bg.haze {
+  background:
+    linear-gradient(130deg, transparent 34%, rgba(150, 170, 255, 0.07) 43%, rgba(205, 185, 255, 0.11) 50%, rgba(150, 170, 255, 0.07) 57%, transparent 66%),
+    radial-gradient(70% 45% at 25% 30%, var(--haze-a), transparent 70%),
+    radial-gradient(60% 40% at 78% 68%, var(--haze-b), transparent 70%);
+  opacity: 0.35;
+  transition: opacity 9s ease;
+}
+.bg.haze.on { opacity: 1; }
+.date {
+  position: absolute;
+  top: 6%;
+  left: 9cqw;
+  margin: 0;
+  font: 500 clamp(10px, 3cqw, 12px)/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.text {
+  position: absolute;
+  left: 9cqw;
+  right: 9cqw;
+  top: 26%;
+  font: 400 clamp(22px, 8cqw, 40px)/1.25 var(--serif);
+  color: var(--paper);
+  transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease;
+}
+.text.gone { opacity: 0; filter: blur(6px); transform: translateY(-8px); }
+.text p { margin: 0 0 0.7em; }
+.c { animation: in 0.12s ease both; }
+@keyframes in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 2px;
+  background: var(--paper);
+  vertical-align: -0.12em;
+  animation: blink 1.05s steps(1) infinite;
+}
+.typing .caret { animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#cv.live { pointer-events: auto; touch-action: none; cursor: crosshair; }
+.cap {
+  position: absolute;
+  left: 9cqw;
+  right: 9cqw;
+  top: 13%;
+  margin: 0;
+  text-align: center;
+  font: italic 400 clamp(18px, 5.6cqw, 26px)/1.3 var(--serif);
+  color: var(--paper);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+.cap.on { opacity: 0.9; transform: none; }
+.foot {
+  position: absolute;
+  left: 9cqw;
+  right: 9cqw;
+  bottom: 6%;
+  text-align: center;
+}
+.foot .b {
+  display: block;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.foot .b.on { opacity: 1; transform: none; }
+.foot .big {
+  font: italic 400 clamp(22px, 7cqw, 32px)/1.2 var(--serif);
+  color: var(--rose);
+  margin-bottom: 0.7rem;
+}
+.foot .small {
+  font: 500 clamp(10px, 3cqw, 12px)/1.8 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+.foot .acc { color: var(--paper); }
+.replay {
+  position: absolute;
+  bottom: 1.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0.75rem;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0.55;
+  cursor: pointer;
+}
+.replay:hover, .replay:focus-visible { opacity: 1; color: var(--paper); outline: none; }
+.replay:focus-visible { text-decoration: underline; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Live touch pointer: shows where the viewer is touching, so it reads as interactive. */
+.ptr {
+  position: absolute;
+  left: 0; top: 0;
+  width: clamp(18px, 3cqw, 28px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+.ptr.on { opacity: 1; }
+.ptr svg { display: block; width: 100%; height: auto; }
+.ripple { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 4; }
+.ripple::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 46px; height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  opacity: 0;
+}
+.ripple.go::after { animation: ripple 0.75s ease-out; }
+@keyframes ripple {
+  from { transform: scale(0.3); opacity: 0.9; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+/* Laptop cut: a 16:9 browser window, as if screen-recorded on a computer. */
+.chrome {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4.6cqw;
+  min-height: 30px;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 44cqw) 1fr;
+  align-items: center;
+  padding: 0 1.6cqw;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--chrome-line);
+  z-index: 3;
+}
+.chrome .dots { display: flex; gap: 0.7cqw; }
+.chrome .dots i { display: block; width: 1.05cqw; height: 1.05cqw; min-width: 8px; min-height: 8px; border-radius: 50%; }
+.chrome .dots i:nth-child(1) { background: var(--dot-a); }
+.chrome .dots i:nth-child(2) { background: var(--dot-b); }
+.chrome .dots i:nth-child(3) { background: var(--dot-c); }
+.chrome .url {
+  justify-self: center;
+  width: 100%;
+  padding: 0.55cqw 1.2cqw;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--dim);
+  text-align: center;
+  font: 500 clamp(9px, 1.25cqw, 15px)/1.2 var(--mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cursor {
+  position: absolute;
+  left: 0; top: 0;
+  width: clamp(16px, 1.9cqw, 26px);
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+.cursor svg { display: block; width: 100%; height: auto; }
+.stage.laptop { width: min(100%, calc(100dvh * 1.7778)); aspect-ratio: 16 / 9; }
+.stage.laptop .date { top: calc(4.6cqw + 2cqw); left: 3.5cqw; }
+.stage.laptop .text { left: 13cqw; right: 13cqw; top: calc(4.6cqw + 8cqw); font-size: clamp(18px, 3.5cqw, 46px); }
+.stage.laptop .cap { top: calc(4.6cqw + 5cqw); font-size: clamp(16px, 2.3cqw, 30px); }
+.stage.laptop .foot { bottom: 3.5%; }
+.stage.laptop .foot .big { font-size: clamp(18px, 3cqw, 38px); margin-bottom: 0.4rem; }
+.stage.laptop .foot .small { font-size: clamp(10px, 1.15cqw, 14px); }
+.stage.laptop .replay { bottom: 1%; }
+@media (prefers-reduced-motion: reduce) {
+  .bg.haze { transition: none; }
+  .caret { animation: none; }
+  .c { animation: none; }
+}
+</style>
+
+<main class="stage" id="stage">
+  <div class="bg sky"></div>
+  <div class="bg haze" id="haze"></div>
+  <p class="date">December 2026</p>
+  <div class="text" id="text" aria-hidden="true"></div>
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="cursor" id="cursor" hidden aria-hidden="true"><svg viewBox="0 0 16 24"><path d="M1 1 L1 19 L5.2 15 L8.4 22.6 L11.2 21.4 L8 14 L13.5 14 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  <div class="chrome" id="chrome" hidden aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="url">for-bridget.thankyou</span><span></span></div>
+  <div class="ripple" id="ripple" aria-hidden="true"></div>
+  <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 16 24"><path d="M1 1 L1 19 L5.2 15 L8.4 22.6 L11.2 21.4 L8 14 L13.5 14 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  <p class="cap" id="cap" aria-hidden="true">Some things need more than a sentence.</p>
+  <p class="sr" id="sr"></p>
+  <div class="foot" id="foot"></div>
+  <button class="replay" id="replay" hidden>Replay</button>
+</main>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var stage = $('#stage'), textEl = $('#text'), cv = $('#cv'), ctx = cv.getContext('2d');
+  var foot = $('#foot'), replay = $('#replay'), sr = $('#sr'), cap = $('#cap'), haze = $('#haze');
+  var chrome = $('#chrome'), cursorEl = $('#cursor'), urlEl = $('#url');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PAPER = '#EDE6EF', ROSE = '#F2708E';
+  var STAR_COLORS = ['#F2F4FF', '#F2F4FF', '#F2F4FF', '#BFD0FF', '#FFE6CF'];
+  var CANCEL = {};
+  var LEAD = 4000; // quiet sky before the first word arrives
+  var DEFAULT_LAPTOP = false; // add _laptop or _phone after the name in the link to switch
+  var W = 0, H = 0, dpr = 1, run = 0, mode = 'idle', P = [], cx = 0, cy = 0, t0 = 0, holdT = 0, formDur = 1, lastW = 0;
+  var mouse = { x: -999, y: -999, on: false, r: 80 };
+  var caret = null, curName = 'Bridget', stars = [], shooters = [], cons = [];
+  var laptop = false, top0 = 0, U = 400;
+  var tmp = { x: 0, y: 0, k: 0, rot: 0, a: 0 };
+
+  function getLaptop() {
+    var h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var f = h.split('_').slice(1);
+    if (f.indexOf('laptop') > -1) return true;
+    if (f.indexOf('phone') > -1) return false;
+    return DEFAULT_LAPTOP;
+  }
+
+  function getName() {
+    var h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    h = h.split('_')[0].replace(/[^A-Za-z0-9-]/g, '').slice(0, 24);
+    var parts = h.split('-').filter(Boolean);
+    if (!parts.length) return null;
+    return parts.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  }
+
+  function wait(ms, id) {
+    return new Promise(function (res, rej) {
+      setTimeout(function () { id === run ? res() : rej(CANCEL); }, ms);
+    });
+  }
+
+  // Scene 1: a short letter, typed fast.
+  function script(name) {
+    return [
+      ['wait', 700],
+      ['para'], ['type', 'Dearest ' + name + ','], ['wait', 900],
+      ['para'], ['type', 'You stayed all of 2026.'], ['wait', 800],
+      ['para'], ['type', 'You never made me feel small.'], ['wait', 900],
+      ['para'], ['type', 'I do not say it enough.'], ['wait', 900],
+      ['para'], ['type', '~Thank you.~'], ['wait', 1100]
+    ];
+  }
+
+  function plain(ops) {
+    var lines = [], cur = '';
+    ops.forEach(function (o) {
+      if (o[0] === 'para' && cur) { lines.push(cur); cur = ''; }
+      else if (o[0] === 'type') cur += o[1].replace(/~/g, '');
+    });
+    if (cur) lines.push(cur);
+    return lines.join(' ');
+  }
+
+  function addChar(p, ch) {
+    var s = document.createElement('span');
+    s.className = 'c';
+    s.textContent = ch;
+    p.insertBefore(s, caret);
+  }
+
+  async function typeText(p, s, id) {
+    var slow = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch === '~') { slow = !slow; continue; }
+      addChar(p, ch);
+      var d = slow ? 120 : 38 + Math.random() * 24;
+      if (ch === ',') d += 170;
+      if (ch === '.') d += 260;
+      await wait(d, id);
+    }
+  }
+
+  // The sky. Each star has a rank; the more of the film that has played, the more ranks are lit.
+  function makeStars() {
+    stars = [];
+    var n = Math.round(W * H / 1400);
+    for (var i = 0; i < n; i++) {
+      var roll = Math.random();
+      var tier = roll < 0.06 ? 2 : roll < 0.28 ? 1 : 0;
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H, tier: tier,
+        r: tier === 2 ? 1.5 + Math.random() * 0.7 : tier === 1 ? 0.9 + Math.random() * 0.5 : 0.4 + Math.random() * 0.5,
+        base: tier === 2 ? 1 : tier === 1 ? 0.65 + Math.random() * 0.3 : 0.3 + Math.random() * 0.4,
+        ph: Math.random() * 6.28, sp: 0.0006 + Math.random() * 0.0016,
+        d: 0.006 + Math.random() * 0.03,
+        rank: Math.random(), fade: 0,
+        c: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)]
+      });
+    }
+    // A faint streak of tiny stars running diagonally across the sky, like the Milky Way.
+    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+    var nb = Math.round(n * 0.7);
+    for (var j = 0; j < nb; j++) {
+      var tt = Math.random();
+      stars.push({
+        x: W * (1.05 - tt * 1.1) + gauss() * W * 0.07,
+        y: H * (0.02 + tt * 0.8) + gauss() * H * 0.045,
+        tier: 0, r: 0.3 + Math.random() * 0.45, base: 0.25 + Math.random() * 0.4,
+        ph: Math.random() * 6.28, sp: 0.0006 + Math.random() * 0.0016,
+        d: 0.004 + Math.random() * 0.014,
+        rank: Math.random(), fade: 0,
+        c: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)]
+      });
+    }
+  }
+
+  // Soft glowing star sprite, drawn once per colour and then scaled for each star.
+  var sprites = {};
+  function rgba(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function sprite(c) {
+    if (sprites[c]) return sprites[c];
+    var cn = document.createElement('canvas');
+    cn.width = cn.height = 64;
+    var g = cn.getContext('2d');
+    var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, rgba(c, 1));
+    gr.addColorStop(0.1, rgba(c, 0.95));
+    gr.addColorStop(0.24, rgba(c, 0.3));
+    gr.addColorStop(0.5, rgba(c, 0.07));
+    gr.addColorStop(1, rgba(c, 0));
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 64, 64);
+    sprites[c] = cn;
+    return cn;
+  }
+
+  function size() {
+    var r = stage.getBoundingClientRect();
+    W = r.width; H = r.height; lastW = Math.round(W);
+    top0 = laptop ? Math.round(chrome.getBoundingClientRect().height) : 0;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    makeStars();
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // Lay whole words into the heart, row by row, so the shape is made of readable words.
+  function layoutHeart(name) {
+    var contentH = H - top0;
+    cx = W / 2; cy = top0 + contentH * 0.5;
+    U = Math.min(W, contentH * 0.82);
+    var s = U * 0.37 / 16, poly = [], minY = 1e9, maxY = -1e9;
+    for (var i = 0; i < 240; i++) {
+      var t = i / 240 * Math.PI * 2;
+      var x = 16 * Math.pow(Math.sin(t), 3);
+      var y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      var px = cx + x * s, py = cy - (y + 2.5) * s;
+      poly.push([px, py]);
+      if (py < minY) minY = py;
+      if (py > maxY) maxY = py;
+    }
+    var fs = Math.max(11, Math.min(laptop ? 22 : 18, U / 27));
+    var k1 = fs / 20, lh = fs * 1.22, pad = fs * 0.3;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.font = '20px "Instrument Serif", Georgia, serif';
+
+    var pool = [
+      { t: 'thank you', hi: true }, { t: 'stayed' }, { t: 'always' }, { t: 'grateful' },
+      { t: name, hi: true }, { t: 'my friend' }, { t: 'there' }, { t: '2026', hi: true },
+      { t: 'real' }, { t: 'kind' }, { t: 'thanks' }, { t: 'safe' }, { t: 'still here' },
+      { t: 'loved' }, { t: 'thank you', hi: true }, { t: 'never alone' },
+      { t: 'you listened' }, { t: 'patient' }, { t: 'no judgment' }, { t: 'warm' }
+    ];
+    shuffle(pool);
+    var wd = {};
+    pool.forEach(function (w) { wd[w.t] = ctx.measureText(w.t).width * k1; });
+    var ptr = 0;
+    function nextFit(rem) {
+      for (var q = 0; q < pool.length; q++) {
+        var idx = (ptr + q) % pool.length;
+        if (wd[pool[idx].t] <= rem) { ptr = (idx + 1) % pool.length; return pool[idx]; }
+      }
+      return null;
+    }
+
+    var out = [], rowN = -1;
+    for (var y0 = minY + lh * 0.5; y0 < maxY - lh * 0.2; y0 += lh) {
+      rowN++;
+      var xs = [];
+      for (var a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+        var xa = poly[a][0], ya = poly[a][1], xb = poly[b][0], yb = poly[b][1];
+        if ((ya > y0) !== (yb > y0)) xs.push(xa + (y0 - ya) * (xb - xa) / (yb - ya));
+      }
+      xs.sort(function (p, q) { return p - q; });
+      for (var j = 0; j + 1 < xs.length; j += 2) {
+        var x0 = xs[j] + pad, x1 = xs[j + 1] - pad, avail = x1 - x0;
+        if (avail < fs * 2) continue;
+        var items = [], rem = avail, gapMin = fs * 0.5;
+        while (true) {
+          var need = items.length ? gapMin : 0;
+          var w = nextFit(rem - need);
+          if (!w) break;
+          items.push(w);
+          rem -= wd[w.t] + need;
+        }
+        if (!items.length) continue;
+        var tot = 0;
+        items.forEach(function (w) { tot += wd[w.t]; });
+        var gap = items.length > 1 ? Math.min((avail - tot) / (items.length - 1), fs * 1.4) : 0;
+        var cur = x0 + (avail - (tot + gap * (items.length - 1))) / 2;
+        items.forEach(function (w) {
+          out.push({ w: w, tx: cur + wd[w.t] / 2, ty: y0, row: rowN });
+          cur += wd[w.t] + gap;
+        });
+      }
+    }
+    return { words: out, k1: k1 };
+  }
+
+  function easeOut(u) { return 1 - Math.pow(1 - u, 3); }
+
+  // Where a flying word is at progress u. Used for the word itself and for its light trail.
+  function posAt(p, u, o) {
+    var e = easeOut(u), sn = Math.sin(u * Math.PI);
+    o.x = p.sx + (p.tx - p.sx) * e + sn * p.cxo;
+    o.y = p.sy + (p.ty - p.sy) * e + sn * p.cyo;
+    o.k = p.k0 + (p.k1 - p.k0) * e;
+    o.rot = p.rot0 * (1 - e);
+    o.a = Math.min(1, u * 3);
+    return o;
+  }
+
+  function spawnShooter() {
+    var now = performance.now();
+    shooters.push({
+      t0: now, life: 1000,
+      x: W * (0.5 + Math.random() * 0.45), y: H * (0.04 + Math.random() * 0.14),
+      vx: -W * 0.00075, vy: H * 0.00032
+    });
+  }
+
+  // Scene 2: words fly in, row by row, from the left and right edges. The sky fills as they arrive.
+  function formHeart(id, instant) {
+    size();
+    var lay = layoutHeart(curName);
+    cons = buildCons();
+    var seen = {};
+    P = lay.words.map(function (o) {
+      var left = o.tx < cx;
+      var sx = left ? -W * 0.12 : W * 1.12;
+      var order = seen[o.row] = (seen[o.row] || 0) + 1;
+      return {
+        t: o.w.t, hi: !!o.w.hi, al: o.w.hi ? 1 : 0.78,
+        sx: sx, sy: o.ty, tx: o.tx, ty: o.ty, x: sx, y: o.ty, vx: 0, vy: 0,
+        rot0: 0, rot: 0,
+        k1: lay.k1, k0: lay.k1, k: lay.k1, a: 0, u: 0,
+        dl: LEAD + o.row * 480 + order * 70, du: 1800,
+        cxo: 0, cyo: 0,
+        ph: Math.random() * 6.28, ts: 0.0008 + Math.random() * 0.0014
+      };
+    });
+    formDur = 1;
+    P.forEach(function (p) { if (p.dl + p.du > formDur) formDur = p.dl + p.du; });
+    textEl.classList.add('gone');
+    haze.classList.add('on');
+    t0 = performance.now();
+    if (instant) { settle(id); return; }
+    mode = 'form';
+    setTimeout(function () { if (id === run) cap.classList.add('on'); }, 700);
+    setTimeout(function () { if (id === run) cap.classList.remove('on'); }, LEAD + 3500);
+    setTimeout(function () { if (id === run) spawnShooter(); }, 1800);
+    setTimeout(function () { if (id === run) spawnShooter(); }, formDur * 0.82);
+  }
+
+  // Scene 3: the heart is alive. Caption beats arrive one by one.
+  function settle(id) {
+    mode = 'hold';
+    holdT = performance.now();
+    P.forEach(function (p) { p.x = p.tx; p.y = p.ty; p.k = p.k1; p.a = 1; p.rot = 0; p.u = 1; p.vx = 0; p.vy = 0; });
+    if (!reduce) { cv.classList.add('live'); }
+    var beats = foot.querySelectorAll('.b'), times = [1200, 4300, 5900];
+    beats.forEach(function (el, i) {
+      setTimeout(function () { if (id === run) el.classList.add('on'); }, reduce ? 0 : times[i]);
+    });
+    setTimeout(function () { if (id === run) replay.hidden = false; }, reduce ? 0 : 9000);
+  }
+
+  function beatAmt(now) {
+    var ph = ((now - holdT) % 1500) / 1500;
+    return Math.exp(-Math.pow((ph - 0.08) / 0.05, 2)) + 0.65 * Math.exp(-Math.pow((ph - 0.26) / 0.06, 2));
+  }
+
+  // How much of the sky is lit: a handful of stars while the letter types, all of them once the heart is done.
+  function skyLevel(now) {
+    if (reduce) return 1;
+    if (mode === 'hold') return 1;
+    if (mode === 'form') return 0.05 + 0.95 * Math.min(1, (now - t0) / formDur);
+    return 0.05;
+  }
+
+  function drawSky(now) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var level = skyLevel(now);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var target = s.rank < level ? 1 : 0;
+      s.fade = reduce ? target : s.fade + (target - s.fade) * 0.035;
+      if (s.fade < 0.01) continue;
+      if (!reduce) { s.x -= s.d; if (s.x < -2) { s.x = W + 2; s.y = Math.random() * H; } }
+      var tw = reduce ? 1 : 0.68 + 0.32 * Math.sin(now * s.sp + s.ph);
+      ctx.globalAlpha = Math.min(1, s.base * s.fade * tw);
+      var hs = s.r * (s.tier === 2 ? 7 : s.tier === 1 ? 5 : 3.2);
+      ctx.drawImage(sprite(s.c), s.x - hs, s.y - hs, hs * 2, hs * 2);
+      if (s.tier > 0) {
+        var len = s.r * (s.tier === 2 ? 10 : 5.5) * (0.75 + 0.5 * tw);
+        var lg = ctx.createLinearGradient(s.x - len, s.y, s.x + len, s.y);
+        lg.addColorStop(0, rgba(s.c, 0)); lg.addColorStop(0.5, rgba(s.c, 0.9)); lg.addColorStop(1, rgba(s.c, 0));
+        ctx.strokeStyle = lg;
+        ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.moveTo(s.x - len, s.y); ctx.lineTo(s.x + len, s.y); ctx.stroke();
+        var lg2 = ctx.createLinearGradient(s.x, s.y - len, s.x, s.y + len);
+        lg2.addColorStop(0, rgba(s.c, 0)); lg2.addColorStop(0.5, rgba(s.c, 0.9)); lg2.addColorStop(1, rgba(s.c, 0));
+        ctx.strokeStyle = lg2;
+        ctx.beginPath(); ctx.moveTo(s.x, s.y - len); ctx.lineTo(s.x, s.y + len); ctx.stroke();
+      }
+    }
+    for (var k = shooters.length - 1; k >= 0; k--) {
+      var sh = shooters[k], age = now - sh.t0;
+      if (age > sh.life) { shooters.splice(k, 1); continue; }
+      var hx = sh.x + sh.vx * age, hy = sh.y + sh.vy * age;
+      var tx = hx - sh.vx * 220, ty = hy - sh.vy * 220;
+      var env = Math.sin(Math.PI * age / sh.life);
+      var g = ctx.createLinearGradient(hx, hy, tx, ty);
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.95 * env) + ')');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(hx, hy);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Constellation: a few points just outside the heart, joined one by one by thin lines.
+  function buildCons() {
+    var s = U * 0.37 / 16, out = [], N = 18;
+    for (var k = 0; k < N; k++) {
+      var t = Math.PI + k / N * Math.PI * 2;
+      var x = 16 * Math.pow(Math.sin(t), 3);
+      var y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      var px = cx + x * s, py = cy - (y + 2.5) * s;
+      out.push({ x: cx + (px - cx) * 1.1, y: cy + (py - cy) * 1.1 });
+    }
+    return out;
+  }
+
+  function drawConstellation(now) {
+    if (mode !== 'hold' || !cons.length) return;
+    var prog = reduce ? 1 : Math.max(0, Math.min(1, (now - holdT - 700) / 5000));
+    if (prog <= 0) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var N = cons.length, f = prog * N;
+    ctx.lineWidth = 0.9;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#C9D6FF';
+    ctx.globalAlpha = 0.4;
+    for (var i = 0; i < N; i++) {
+      var seg = Math.max(0, Math.min(1, f - i));
+      if (seg <= 0) break;
+      var a = cons[i], b = cons[(i + 1) % N];
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(a.x + (b.x - a.x) * seg, a.y + (b.y - a.y) * seg);
+      ctx.stroke();
+    }
+    var sp = sprite('#F2F4FF');
+    for (var j = 0; j < N; j++) {
+      var nf = Math.max(0, Math.min(1, f - j + 1));
+      if (nf <= 0) continue;
+      var tw = reduce ? 1 : 0.8 + 0.2 * Math.sin(now / 700 + j);
+      ctx.globalAlpha = nf * tw * 0.95;
+      ctx.drawImage(sp, cons[j].x - 9, cons[j].y - 9, 18, 18);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawWord(p, x, y, k, rot, a, hi) {
+    var kk = k * dpr, c = Math.cos(rot) * kk, s = Math.sin(rot) * kk;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = hi ? PAPER : ROSE;
+    ctx.setTransform(c, s, -s, c, x * dpr, y * dpr);
+    ctx.fillText(p.t, 0, 0);
+  }
+
+  function draw(now) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    drawSky(now);
+    drawConstellation(now);
+    if (!P.length) return;
+    ctx.font = '20px "Instrument Serif", Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    var live = mode === 'hold' && !reduce;
+    var pul = 1, sweep = -9;
+    if (live) {
+      sweep = -0.3 + (((now - holdT) % 5200) / 5200) * 1.6;
+    }
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      if (mode === 'form' && p.u > 0 && p.u < 1) {
+        for (var g = 1; g <= 2; g++) {
+          var u2 = p.u - g * 0.035;
+          if (u2 <= 0) break;
+          posAt(p, u2, tmp);
+          drawWord(p, tmp.x, tmp.y, tmp.k, tmp.rot, p.al * tmp.a * (g === 1 ? 0.2 : 0.09), p.hi);
+        }
+      }
+      var a = p.al * p.a, hi = p.hi;
+      if (live) {
+        a *= 0.78 + 0.22 * Math.sin(now * p.ts + p.ph);
+        var d = ((p.tx / W) * 0.6 + (p.ty / H) * 0.55 - 0.25) / 0.6;
+        var b = Math.exp(-Math.pow((d - sweep) / 0.09, 2));
+        if (b > 0.02) { a = Math.min(1, a + b * 0.8); if (b > 0.4) hi = true; }
+      }
+      drawWord(p, p.x, p.y, p.k * pul, p.rot, a, hi);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Laptop cut only: a mouse pointer drifts in, brushes across the heart so the words scatter and return, then leaves.
+  function updateCursor(now) {
+    if (!laptop || reduce || mode !== 'hold') { if (!cursorEl.hidden) cursorEl.hidden = true; return; }
+    var t = now - holdT - 1500;
+    if (t < 0 || t > 9800) { cursorEl.hidden = true; if (t > 9800) mouse.on = false; return; }
+    function path(tt) {
+      var u = tt / 1000;
+      return [cx + Math.sin(u * 0.75) * U * 0.27, cy + Math.sin(u * 1.15 + 1.2) * U * 0.2];
+    }
+    var p0 = path(0), x, y, e;
+    if (t < 1200) {
+      e = t / 1200; e = e * e * (3 - 2 * e);
+      x = W * 0.92 + (p0[0] - W * 0.92) * e;
+      y = H * 0.9 + (p0[1] - H * 0.9) * e;
+    } else if (t < 8400) {
+      var pp = path(t - 1200);
+      x = pp[0]; y = pp[1];
+    } else {
+      e = Math.min(1, (t - 8400) / 1400); e = e * e * (3 - 2 * e);
+      var pe = path(7200);
+      x = pe[0] + (W * 1.05 - pe[0]) * e;
+      y = pe[1] + (H * 0.75 - pe[1]) * e;
+    }
+    cursorEl.hidden = false;
+    cursorEl.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    mouse.x = x; mouse.y = y; mouse.r = 60 + U * 0.1;
+    mouse.on = t > 600 && t < 8800;
+  }
+
+  function loop(now) {
+    updateCursor(now);
+    if (mode === 'form') {
+      var t = now - t0, done = true;
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], u = (t - p.dl) / p.du;
+        if (u < 1) done = false;
+        u = Math.max(0, Math.min(1, u));
+        p.u = u;
+        posAt(p, u, tmp);
+        p.x = tmp.x; p.y = tmp.y; p.k = tmp.k; p.rot = tmp.rot; p.a = tmp.a;
+      }
+      if (done) settle(run);
+    } else if (mode === 'hold' && !reduce) {
+      var pul = 1, r2 = mouse.r * mouse.r;
+      for (var j = 0; j < P.length; j++) {
+        var q = P[j];
+        var hx = cx + (q.tx - cx) * pul, hy = cy + (q.ty - cy) * pul;
+        var ax = (hx - q.x) * 0.06, ay = (hy - q.y) * 0.06;
+        if (mouse.on) {
+          var dx = q.x - mouse.x, dy = q.y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < r2 && d2 > 0.01) {
+            var d = Math.sqrt(d2), f = 1 - d / mouse.r;
+            f = f * f * 5;
+            ax += dx / d * f; ay += dy / d * f;
+          }
+        }
+        q.vx = (q.vx + ax) * 0.84; q.vy = (q.vy + ay) * 0.84;
+        q.x += q.vx; q.y += q.vy;
+      }
+    }
+    draw(now);
+    requestAnimationFrame(loop);
+  }
+
+  function setPointer(e) {
+    var r = cv.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    mouse.r = e.pointerType === 'touch' ? 70 : 80;
+    mouse.on = true;
+  }
+  cv.addEventListener('pointermove', setPointer);
+  cv.addEventListener('pointerleave', function () { mouse.on = false; });
+  cv.addEventListener('pointercancel', function () { mouse.on = false; });
+  cv.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') mouse.on = false; });
+  cv.addEventListener('pointerdown', function (e) {
+    setPointer(e);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (d < 150) { var f = (1 - d / 150) * 12; p.vx += dx / d * f; p.vy += dy / d * f; }
+    }
+  });
+
+  // Show a pointer wherever the viewer touches or moves the mouse, with a ring when they tap.
+  var ptr = $('#ptr'), rip = $('#ripple'), ptrT = 0;
+  function showPtr(e, tap) {
+    var r = stage.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top, touch = e.pointerType === 'touch';
+    ptr.style.transform = 'translate(' + (x + (touch ? 10 : 0)) + 'px,' + (y + (touch ? 12 : 0)) + 'px)';
+    ptr.classList.add('on');
+    clearTimeout(ptrT);
+    if (touch) ptrT = setTimeout(function () { ptr.classList.remove('on'); }, 1600);
+    if (tap && !reduce) {
+      rip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      rip.classList.remove('go');
+      void rip.offsetWidth;
+      rip.classList.add('go');
+    }
+  }
+  stage.addEventListener('pointermove', function (e) { showPtr(e, false); });
+  stage.addEventListener('pointerdown', function (e) { showPtr(e, true); });
+  stage.addEventListener('pointerleave', function () { ptr.classList.remove('on'); });
+
+  function fontsReady() {
+    if (!(document.fonts && document.fonts.load)) return Promise.resolve();
+    return Promise.race([
+      Promise.all([document.fonts.load('400 20px "Instrument Serif"'), document.fonts.load('italic 400 20px "Instrument Serif"'), document.fonts.load('500 12px "DM Mono"')]),
+      new Promise(function (res) { setTimeout(res, 1500); })
+    ]);
+  }
+
+  async function start() {
+    var id = ++run;
+    laptop = getLaptop();
+    stage.classList.toggle('laptop', laptop);
+    chrome.hidden = !laptop;
+    cursorEl.hidden = true;
+    mode = 'idle'; P = []; shooters = [];
+    cv.classList.remove('live'); mouse.on = false;
+    textEl.innerHTML = ''; textEl.classList.remove('gone');
+    cap.classList.remove('on'); replay.hidden = true;
+    haze.style.transition = 'none'; haze.classList.remove('on'); void haze.offsetWidth; haze.style.transition = '';
+    var name = getName(), demo = !name;
+    curName = name || 'Bridget';
+    urlEl.textContent = 'for-' + curName.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.thankyou';
+    var ops = script(curName);
+    sr.textContent = plain(ops);
+    foot.innerHTML = demo
+      ? '<span class="b big">For the one who stayed.</span><span class="b small">Want one with their name?</span><span class="b small acc">DM Wills3Tech</span>'
+      : '<span class="b big">For ' + curName + '.</span><span class="b small">Thank you for 2026.</span>';
+    caret = document.createElement('span');
+    caret.className = 'caret';
+    await fontsReady();
+    size();
+    try {
+      if (reduce) {
+        for (var i = 0; i < ops.length; i++) {
+          var o = ops[i];
+          if (o[0] === 'para') { var pp = document.createElement('p'); textEl.appendChild(pp); pp.appendChild(caret); }
+          else if (o[0] === 'type') { o[1].replace(/~/g, '').split('').forEach(function (ch) { addChar(textEl.lastChild, ch); }); }
+        }
+        caret.remove();
+        formHeart(id, true);
+        return;
+      }
+      var p = null;
+      for (var n = 0; n < ops.length; n++) {
+        var op = ops[n];
+        if (op[0] === 'wait') { await wait(op[1], id); }
+        else if (op[0] === 'para') {
+          p = document.createElement('p');
+          textEl.appendChild(p);
+          p.appendChild(caret);
+        }
+        else if (op[0] === 'type') { stage.classList.add('typing'); await typeText(p, op[1], id); stage.classList.remove('typing'); }
+      }
+      stage.classList.remove('typing');
+      caret.remove();
+      formHeart(id, false);
+    } catch (e) {
+      if (e !== CANCEL) throw e;
+    }
+  }
+
+  replay.addEventListener('click', start);
+  window.addEventListener('hashchange', start);
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      if (Math.round(stage.getBoundingClientRect().width) !== lastW) start();
+    }, 200);
+  });
+
+  requestAnimationFrame(loop);
+  start();
+})();
+</script>
